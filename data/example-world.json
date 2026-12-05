@@ -1,0 +1,32 @@
+{
+  "id": "world-001",
+  "name": "Aldoria",
+  "layers": [
+    {
+      "id": "terrain",
+      "name": "Terrain",
+      "kind": "terrain",
+      "inputs": [
+        { "id": "seed", "name": "Seed", "dataType": "integer", "defaultValue": 42 },
+        { "id": "seaLevel", "name": "Sea level", "dataType": "number", "unit": "m", "defaultValue": 0 }
+      ],
+      "outputs": [
+        { "id": "heightMap", "name": "Height map", "dataType": "grid", "unit": "m" }
+      ],
+      "computation": { "method": "noise", "expression": "perlin(seed, octaves=6)" }
+    },
+    {
+      "id": "climate",
+      "name": "Climate",
+      "kind": "climate",
+      "inputs": [
+        { "id": "heightMap", "name": "Height map", "dataType": "grid", "unit": "m" },
+        { "id": "baseTemperature", "name": "Base temperature", "dataType": "number", "unit": "°C", "defaultValue": 15 }
+      ],
+      "outputs": [
+        { "id": "temperatureMap", "name": "Temperature map", "dataType": "grid", "unit": "°C" }
+      ],
+      "computation": { "method": "formula", "expression": "baseTemperature - 0.0065 * heightMap" }
+    }
+  ]
+}

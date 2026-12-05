@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://krepicz.github.io/WorldBuild/schema/world.schema.json",
+  "title": "World",
+  "type": "object",
+  "required": ["id", "name", "layers"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/Layer" }
+    }
+  },
+  "$defs": {
+    "Layer": {
+      "type": "object",
+      "required": ["id", "name", "kind", "inputs", "outputs", "computation"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "kind": { "$ref": "#/$defs/LayerKind" },
+        "inputs": { "type": "array", "items": { "$ref": "#/$defs/Parameter" } },
+        "outputs": { "type": "array", "items": { "$ref": "#/$defs/Parameter" } },
+        "computation": { "$ref": "#/$defs/Computation" }
+      }
+    },
+    "Parameter": {
+      "type": "object",
+      "required": ["id", "name", "dataType"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "dataType": { "$ref": "#/$defs/DataType" },
+        "unit": { "type": "string" },
+        "defaultValue": {},
+        "description": { "type": "string" }
+      }
+    },
+    "Computation": {
+      "type": "object",
+      "required": ["method", "expression"],
+      "properties": {
+        "method": { "type": "string" },
+        "expression": { "type": "string" }
+      }
+    },
+    "LayerKind": {
+      "enum": ["terrain", "climate", "hydrology", "biome", "population", "custom"]
+    },
+    "DataType": {
+      "enum": ["number", "integer", "boolean", "string", "grid"]
+    }
+  }
+}

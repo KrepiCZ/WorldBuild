@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorldBuild – datové struktury</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { max-width: 64rem; }
+    .diagram { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; overflow-x: auto; }
+    .diagram svg { display: block; width: 100%; min-width: 46rem; height: auto; }
+    .box { fill: var(--paper); stroke: var(--accent); stroke-width: 1.5; }
+    .box-head { fill: var(--accent); }
+    .enum .box { stroke: var(--muted); stroke-dasharray: 5 3; }
+    .enum .box-head { fill: var(--muted); }
+    .title { fill: #fff; font: bold 15px Georgia, serif; }
+    .stereo { fill: #fff; font: italic 11px Georgia, serif; }
+    .row { font: 13px ui-monospace, "Cascadia Code", Consolas, monospace; fill: var(--ink); }
+    .row .t { fill: var(--accent); }
+    .row .opt { fill: var(--muted); }
+    .note { font: italic 12px Georgia, serif; fill: var(--muted); }
+    .link { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+    .link.dashed { stroke: var(--muted); stroke-dasharray: 4 3; }
+    .mult { font: bold 12px ui-monospace, Consolas, monospace; fill: var(--ink); }
+    .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--muted); font-size: .9rem; margin-top: .75rem; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    table { width: 100%; border-collapse: collapse; background: var(--paper); margin-bottom: 1.5rem; }
+    th, td { text-align: left; padding: .4rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--accent); }
+    h3 code { color: var(--accent); }
+    .tree { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; }
+    .tree ul { list-style: none; margin: 0; padding-left: 1.25rem; border-left: 1px dashed var(--line); }
+    .tree > ul { border-left: none; padding-left: 0; }
+    .tree li { margin: .25rem 0; }
+    .tag { display: inline-block; font: 11px ui-monospace, Consolas, monospace; padding: 0 .4rem; border-radius: 4px; background: var(--line); color: var(--ink); margin-right: .3rem; }
+    .tag.world { background: var(--accent); color: #fff; }
+    .tag.layer { background: #c98b5f; color: #fff; }
+    .tag.in { background: #d7e6d0; }
+    .tag.out { background: #f1d9c2; }
+    .tag.calc { background: #dcdcef; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Technická dokumentace</p>
+    <h1>Datové struktury</h1>
+    <p class="lead">Svět se skládá z vrstev. Každá vrstva vezme vstupní parametry, provede výpočet a vydá výstupní parametry.</p>
+    <nav>
+      <a href="index.html">Zpět na kroniku</a>
+      <a href="#diagram">Diagram</a>
+      <a href="#popis">Popis</a>
+      <a href="#priklad">Příklad</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="diagram">
+      <h2>Diagram</h2>
+      <div class="diagram">
+        <svg viewBox="0 0 980 470" role="img" aria-label="Diagram tříd: World obsahuje vrstvy Layer, Layer má vstupní a výstupní Parameter a jeden Computation">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#2b2620"/>
+            </marker>
+          </defs>
+
+          <!-- World -->
+          <g>
+            <rect class="box" x="20" y="60" width="220" height="130" rx="6"/>
+            <path class="box-head" d="M26,60 H234 a6,6 0 0 1 6,6 V92 H20 V66 a6,6 0 0 1 6,-6 z"/>
+            <text class="title" x="130" y="82" text-anchor="middle">World</text>
+            <text class="row" x="32" y="112">id: <tspan class="t">string</tspan></text>
+            <text class="row" x="32" y="134">name: <tspan class="t">string</tspan></text>
+            <text class="row" x="32" y="156">layers: <tspan class="t">Layer[]</tspan></text>
+            <text class="note" x="32" y="178">… další vlastnosti později</text>
+          </g>
+
+          <!-- Layer -->
+          <g>
+            <rect class="box" x="320" y="60" width="250" height="174" rx="6"/>
+            <path class="box-head" d="M326,60 H564 a6,6 0 0 1 6,6 V92 H320 V66 a6,6 0 0 1 6,-6 z"/>
+            <text class="title" x="445" y="82" text-anchor="middle">Layer</text>
+            <text class="row" x="332" y="112">id: <tspan class="t">string</tspan></text>
+            <text class="row" x="332" y="134">name: <tspan class="t">string</tspan></text>
+            <text class="row" x="332" y="156">kind: <tspan class="t">LayerKind</tspan></text>
+            <text class="row" x="332" y="178">inputs: <tspan class="t">Parameter[]</tspan></text>
+            <text class="row" x="332" y="200">outputs: <tspan class="t">Parameter[]</tspan></text>
+            <text class="row" x="332" y="222">computation: <tspan class="t">Computation</tspan></text>
+          </g>
+
+          <!-- Parameter -->
+          <g>
+            <rect class="box" x="690" y="20" width="250" height="174" rx="6"/>
+            <path class="box-head" d="M696,20 H934 a6,6 0 0 1 6,6 V52 H690 V26 a6,6 0 0 1 6,-6 z"/>
+            <text class="title" x="815" y="42" text-anchor="middle">Parameter</text>
+            <text class="row" x="702" y="72">id: <tspan class="t">string</tspan></text>
+            <text class="row" x="702" y="94">name: <tspan class="t">string</tspan></text>
+            <text class="row" x="702" y="116">dataType: <tspan class="t">DataType</tspan></text>
+            <text class="row opt" x="702" y="138">unit?: <tspan class="t">string</tspan></text>
+            <text class="row opt" x="702" y="160">defaultValue?: <tspan class="t">any</tspan></text>
+            <text class="row opt" x="702" y="182">description?: <tspan class="t">string</tspan></text>
+          </g>
+
+          <!-- Computation -->
+          <g>
+            <rect class="box" x="690" y="250" width="250" height="86" rx="6"/>
+            <path class="box-head" d="M696,250 H934 a6,6 0 0 1 6,6 V282 H690 V256 a6,6 0 0 1 6,-6 z"/>
+            <text class="title" x="815" y="272" text-anchor="middle">Computation</text>
+            <text class="row" x="702" y="302">method: <tspan class="t">string</tspan></text>
+            <text class="row" x="702" y="324">expression: <tspan class="t">string</tspan></text>
+          </g>
+
+          <!-- LayerKind enum -->
+          <g class="enum">
+            <rect class="box" x="320" y="290" width="250" height="96" rx="6"/>
+            <path class="box-head" d="M326,290 H564 a6,6 0 0 1 6,6 V326 H320 V296 a6,6 0 0 1 6,-6 z"/>
+            <text class="stereo" x="445" y="304" text-anchor="middle">«enum»</text>
+            <text class="title" x="445" y="320" text-anchor="middle">LayerKind</text>
+            <text class="row" x="332" y="348">terrain | climate | hydrology</text>
+            <text class="row" x="332" y="370">biome | population | custom</text>
+          </g>
+
+          <!-- DataType enum -->
+          <g class="enum">
+            <rect class="box" x="690" y="364" width="250" height="96" rx="6"/>
+            <path class="box-head" d="M696,364 H934 a6,6 0 0 1 6,6 V400 H690 V370 a6,6 0 0 1 6,-6 z"/>
+            <text class="stereo" x="815" y="378" text-anchor="middle">«enum»</text>
+            <text class="title" x="815" y="394" text-anchor="middle">DataType</text>
+            <text class="row" x="702" y="422">number | integer | boolean</text>
+            <text class="row" x="702" y="444">string | grid</text>
+          </g>
+
+          <!-- World ◆→ Layer -->
+          <polygon points="240,151 250,145 260,151 250,157" fill="#2b2620"/>
+          <path class="link" d="M260,151 H318" marker-end="url(#arrow)"/>
+          <text class="mult" x="290" y="143" text-anchor="middle">1..*</text>
+
+          <!-- Layer.inputs → Parameter -->
+          <path class="link" d="M570,173 H610 V80 H688" marker-end="url(#arrow)"/>
+          <text class="mult" x="660" y="73" text-anchor="middle">0..*</text>
+          <text class="note" x="616" y="96">inputs</text>
+
+          <!-- Layer.outputs → Parameter -->
+          <path class="link" d="M570,195 H635 V140 H688" marker-end="url(#arrow)"/>
+          <text class="mult" x="666" y="133" text-anchor="middle">0..*</text>
+          <text class="note" x="641" y="156">outputs</text>
+
+          <!-- Layer.computation → Computation -->
+          <path class="link" d="M570,217 H600 V293 H688" marker-end="url(#arrow)"/>
+          <text class="mult" x="672" y="286" text-anchor="middle">1</text>
+
+          <!-- type references to enums -->
+          <path class="link dashed" d="M445,234 V288"/>
+          <path class="link dashed" d="M940,116 H962 V412 H942"/>
+        </svg>
+      </div>
+      <div class="legend">
+        <span>◆→ kompozice (svět vlastní své vrstvy)</span>
+        <span><code>1..*</code> jedna nebo více</span>
+        <span><code>0..*</code> libovolný počet</span>
+        <span><code>?</code> nepovinná vlastnost</span>
+        <span>čárkovaně = výčtový typ</span>
+      </div>
+    </section>
+
+    <section id="popis">
+      <h2>Popis struktur</h2>
+
+      <h3><code>World</code> – svět</h3>
+      <table>
+        <tr><th>Vlastnost</th><th>Typ</th><th>Popis</th></tr>
+        <tr><td><code>id</code></td><td><code>string</code></td><td>Jednoznačný identifikátor světa.</td></tr>
+        <tr><td><code>name</code></td><td><code>string</code></td><td>Název světa.</td></tr>
+        <tr><td><code>layers</code></td><td><code>Layer[]</code></td><td>Vrstvy světa, alespoň jedna.</td></tr>
+      </table>
+
+      <h3><code>Layer</code> – vrstva</h3>
+      <table>
+        <tr><th>Vlastnost</th><th>Typ</th><th>Popis</th></tr>
+        <tr><td><code>id</code></td><td><code>string</code></td><td>Identifikátor vrstvy v rámci světa.</td></tr>
+        <tr><td><code>name</code></td><td><code>string</code></td><td>Název vrstvy.</td></tr>
+        <tr><td><code>kind</code></td><td><code>LayerKind</code></td><td>Druh vrstvy (terén, klima, …).</td></tr>
+        <tr><td><code>inputs</code></td><td><code>Parameter[]</code></td><td>Vstupní parametry.</td></tr>
+        <tr><td><code>outputs</code></td><td><code>Parameter[]</code></td><td>Výstupní parametry.</td></tr>
+        <tr><td><code>computation</code></td><td><code>Computation</code></td><td>Výpočet, který ze vstupů vytvoří výstupy.</td></tr>
+      </table>
+
+      <h3><code>Parameter</code> – vstupní / výstupní parametr</h3>
+      <table>
+        <tr><th>Vlastnost</th><th>Typ</th><th>Popis</th></tr>
+        <tr><td><code>id</code></td><td><code>string</code></td><td>Identifikátor parametru v rámci vrstvy.</td></tr>
+        <tr><td><code>name</code></td><td><code>string</code></td><td>Zobrazovaný název.</td></tr>
+        <tr><td><code>dataType</code></td><td><code>DataType</code></td><td>Datový typ hodnoty.</td></tr>
+        <tr><td><code>unit?</code></td><td><code>string</code></td><td>Jednotka (m, °C, …).</td></tr>
+        <tr><td><code>defaultValue?</code></td><td><code>any</code></td><td>Výchozí hodnota.</td></tr>
+        <tr><td><code>description?</code></td><td><code>string</code></td><td>Popis.</td></tr>
+      </table>
+
+      <h3><code>Computation</code> – výpočet</h3>
+      <table>
+        <tr><th>Vlastnost</th><th>Typ</th><th>Popis</th></tr>
+        <tr><td><code>method</code></td><td><code>string</code></td><td>Způsob výpočtu, např. <code>formula</code>, <code>noise</code>, <code>script</code>.</td></tr>
+        <tr><td><code>expression</code></td><td><code>string</code></td><td>Vzorec, skript nebo název funkce.</td></tr>
+      </table>
+    </section>
+
+    <section id="priklad">
+      <h2>Příklad</h2>
+      <p>Svět se dvěma vrstvami (<a href="data/example-world.json"><code>data/example-world.json</code></a>):</p>
+      <div class="tree">
+        <ul>
+          <li><span class="tag world">World</span> <strong>Aldoria</strong> <code>world-001</code>
+            <ul>
+              <li><span class="tag layer">Layer</span> <strong>Terrain</strong> <code>kind: terrain</code>
+                <ul>
+                  <li><span class="tag in">input</span> <code>seed</code> integer = 42</li>
+                  <li><span class="tag in">input</span> <code>seaLevel</code> number [m] = 0</li>
+                  <li><span class="tag calc">computation</span> noise: <code>perlin(seed, octaves=6)</code></li>
+                  <li><span class="tag out">output</span> <code>heightMap</code> grid [m]</li>
+                </ul>
+              </li>
+              <li><span class="tag layer">Layer</span> <strong>Climate</strong> <code>kind: climate</code>
+                <ul>
+                  <li><span class="tag in">input</span> <code>heightMap</code> grid [m]</li>
+                  <li><span class="tag in">input</span> <code>baseTemperature</code> number [°C] = 15</li>
+                  <li><span class="tag calc">computation</span> formula: <code>baseTemperature - 0.0065 * heightMap</code></li>
+                  <li><span class="tag out">output</span> <code>temperatureMap</code> grid [°C]</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <p>Soubory: <a href="js/model.js"><code>js/model.js</code></a> (typy a konstruktory),
+        <a href="schema/world.schema.json"><code>schema/world.schema.json</code></a> (JSON Schema).</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>WorldBuild · <a href="https://github.com/KrepiCZ/WorldBuild">zdrojový kód na GitHubu</a></p>
+  </footer>
+</body>
+</html>
