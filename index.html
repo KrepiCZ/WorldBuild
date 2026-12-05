@@ -3,76 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WorldBuild – kronika světa</title>
-  <meta name="description" content="Worldbuildingový projekt: země, národy a dějiny vymyšleného světa.">
+  <title>WorldBuild</title>
+  <meta name="description" content="WorldBuild – projekt pro tvorbu vymyšlených světů.">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="hero">
-    <p class="eyebrow">Kronika vymyšleného světa</p>
+<body class="center">
+  <main class="home">
     <h1>WorldBuild</h1>
-    <p class="lead">Místo, kde roste svět – jeho země, národy, legendy a dějiny.</p>
-    <nav>
-      <a href="#svet">Svět</a>
-      <a href="#regiony">Regiony</a>
-      <a href="#narody">Národy</a>
-      <a href="#dejiny">Dějiny</a>
-    </nav>
-  </header>
-
-  <main>
-    <section id="svet">
-      <h2>O světě</h2>
-      <p>
-        Sem napište základní myšlenku svého světa: jak vypadá, čím je výjimečný
-        a jaké otázky si klade. Jedna nebo dvě věty, které čtenáře vtáhnou dovnitř.
-      </p>
-    </section>
-
-    <section id="regiony">
-      <h2>Regiony</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Severní pláně</h3>
-          <p>Větrná krajina, kde léto trvá jen pár týdnů.</p>
-        </article>
-        <article class="card">
-          <h3>Pobřeží mlh</h3>
-          <p>Přístavní města skrytá v mlze, ráj pašeráků a kartografů.</p>
-        </article>
-        <article class="card">
-          <h3>Jižní pouště</h3>
-          <p>Ruiny staré říše pohřbené pod písečnými dunami.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="narody">
-      <h2>Národy</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Seveřané</h3>
-          <p>Kočovní pastevci, kteří věří, že vítr nese hlasy předků.</p>
-        </article>
-        <article class="card">
-          <h3>Mlžní kupci</h3>
-          <p>Obchodníci a mořeplavci, jejichž slovo platí víc než zlato.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="dejiny">
-      <h2>Dějiny</h2>
-      <ol class="timeline">
-        <li><span class="year">Rok 0</span> Založení první říše.</li>
-        <li><span class="year">Rok 312</span> Velká bouře mění tvář pobřeží.</li>
-        <li><span class="year">Rok 640</span> Pád staré říše, začátek věku měst.</li>
-      </ol>
-    </section>
+    <div class="buttons">
+      <button type="button" class="button primary" id="open-new-world">Vytvořit nový svět</button>
+      <a class="button" href="info.html">Informace</a>
+    </div>
+    <p class="message" id="message" role="status"></p>
   </main>
 
-  <footer>
-    <p>WorldBuild · <a href="https://github.com/KrepiCZ/WorldBuild">zdrojový kód na GitHubu</a></p>
-  </footer>
+  <dialog id="new-world-dialog" aria-labelledby="new-world-title">
+    <form id="new-world-form" novalidate>
+      <h2 id="new-world-title">Nový svět</h2>
+
+      <label for="world-name">Název</label>
+      <input id="world-name" name="name" type="text" required autocomplete="off">
+
+      <label for="world-id">ID</label>
+      <input id="world-id" name="id" type="text" required autocomplete="off"
+             pattern="[a-z0-9-]+" aria-describedby="world-id-hint">
+      <small id="world-id-hint">Malá písmena bez diakritiky, číslice a pomlčky.</small>
+
+      <p class="error" id="form-error" role="alert"></p>
+
+      <div class="dialog-buttons">
+        <button type="button" class="button" id="cancel-new-world">Zrušit</button>
+        <button type="submit" class="button primary">Vytvořit nový svět</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
 </body>
 </html>
